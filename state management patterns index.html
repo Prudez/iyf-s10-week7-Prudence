@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>State Management Shopping Cart</title>
+    <style>
+        body { font-family: Arial; display: flex; gap: 40px; padding: 20px; }
+        .product, .cart-item { border: 1px solid #ccc; padding: 10px; margin: 5px; }
+        button { cursor: pointer; }
+        .row { display: flex; gap: 10px; align-items: center; }
+    </style>
+</head>
+<body>
+
+    <div>
+        <h2>Products</h2>
+        <div id="product-list"></div>
+    </div>
+
+    <div>
+        <h2>Cart (<span id="cart-count">0</span>)</h2>
+        <div id="cart"></div>
+        <h3>Total: $<span id="cart-total">0</span></h3>
+        <button onclick="clearCart()">Clear Cart</button>
+    </div>
+
+    <!-- Link to external JS file -->
+    <script src="app.js"></script>
+
+</body>
+</html>

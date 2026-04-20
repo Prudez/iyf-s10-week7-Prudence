@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>localStorage Demo</title>
+</head>
+<body>
+    <h2>localStorage Exercise</h2>
+
+    <button onclick="storeUser()">Store Username</button>
+    <button onclick="getUser()">Get Username</button>
+    <button onclick="removeUser()">Remove Username</button>
+    <button onclick="clearStorage()">Clear All</button>
+    <button onclick="checkUser()">Check if User Exists</button>
+
+    <script>
+        
+// ============================================
+// Exercise 1: Getting Started with localStorage
+// ============================================
+        // 1.Store a simple value
+        function storeuser () {  
+localStorage.setItem("username", "John");
+console.log("Stored username:", "John");
+}
+
+// 2. Retrieve the value
+ function getUser() {
+const username = localStorage.getItem("username");
+console.log("Retrieved username:", username); // "John"
+ }
+
+// 3. Check if key exists (before removing)
+function checkUser() {
+if (localStorage.getItem("username")) {
+    console.log("User exists:", localStorage.getItem("username"));
+} else {
+    console.log("User does not exist");
+}
+
+// 4. Remove a specific value
+function removeUser() {
+localStorage.removeItem("username");
+console.log("Removed username");
+}
+
+// 5. Verify removal - check again
+function getUser() {
+if (localStorage.getItem("username")) {
+    console.log("User exists:", localStorage.getItem("username"));
+} else {
+    console.log("User no longer exists"); // This will print
+}
+}
+
+// 6. Store multiple values before clearing
+localStorage.setItem("username", "John");
+localStorage.setItem("email", "john@example.com");
+localStorage.setItem("age", "30");
+console.log("Stored multiple values:", {
+    username: localStorage.getItem("username"),
+    email: localStorage.getItem("email"),
+    age: localStorage.getItem("age")
+});
+
+// 7. Clear everything
+localStorage.clear();
+console.log("Cleared all localStorage");
+
+// 8. Verify clear - all should return null
+console.log("After clear:", {
+    username: localStorage.getItem("username"), // null
+    email: localStorage.getItem("email"),       // null
+    age: localStorage.getItem("age")            // null
+});
+
+// ============================================
+// Exercise 2: Storing objects JSON
+// ============================================
+ function storeRight() {
+            localStorage.setItem("user", JSON.stringify(user));
+            console.log("Stored correctly!");
+        }
+
+        // Retrieve and parse
+        function getUser() {
+            const data = localStorage.getItem("user");
+
+            if (data) {
+                const parsed = JSON.parse(data);
+                console.log("Retrieved object:", parsed);
+                console.log("User name:", parsed.name);
+                console.log("Hobbies:", parsed.hobbies);
+            } else {
+                console.log("No user found.");
+            }
+        }
+
+ // ============================================
+// Exercise 3: Helper function
+// ============================================
+function saveToStorage(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+function getFromStorage(key, defaultValue = null) {
+    const data = localStorage.getItem(key);
+
+    if (!data) {
+        return defaultValue;
+    }
+
+    try {
+        return JSON.parse(data);
+    } catch (e) {
+        console.error("Failed to parse data from localStorage:", e);
+        return defaultValue;
+    }
+}
+
+function removeFromStorage(key) {
+    localStorage.removeItem(key);
+}
+
+
+ // ============================================
+// Exercise 13:3: Session Storage & Comparison
+// ============================================
+
+
+constform = document.getElementById("contact-form");
+        constinputs = form.querySelectorAll("input, textarea");
+
+        // Load saved data on page load
+        inputs.forEach(input => {
+            const saved = sessionStorage.getItem(`form_${input.name}`);
+            if (saved) {
+                input.value = saved;
+            }
+
+            input.addEventListener("input", () => {
+                sessionStorage.setItem(`form_${input.name}`, input.value);
+            });
+        });
+        form.addEventListener("submit", (e) => {
+            e.preventDefault(); // prevent actual submit for demo
+
+            inputs.forEach(input => {
+                sessionStorage.removeItem(`form_${input.name}`);
+            });
+
+            alert("Form submitted! Storage cleared.");
+            form.reset();
+        });const form = document.getElementById("contact-form");
+        const inputs = form.querySelectorAll("input, textarea");
+
+        inputs.forEach(input => {
+            const saved = sessionStorage.getItem(`form_${input.name}`);
+            if (saved) {
+                input.value = saved;
+            }
+
+            input.addEventListener("input", () => {
+                sessionStorage.setItem(`form_${input.name}`, input.value);
+            });
+        });
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault(); // prevent actual submit for demo
+
+            inputs.forEach(input => {
+                sessionStorage.removeItem(`form_${input.name}`);
+            });
+
+            alert("Form submitted! Storage cleared.");
+            form.reset();
+        });
+    }
+    

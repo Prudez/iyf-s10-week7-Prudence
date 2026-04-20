@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>To-Do List</h2>
+
+<div class="input-row">
+    <input id="taskInput" placeholder="Enter a task...">
+    <button id="addBtn">Add</button>
+</div>
+
+<div class="filters">
+    <button onclick="setFilter('all')">All</button>
+    <button onclick="setFilter('active')">Active</button>
+    <button onclick="setFilter('completed')">Completed</button>
+</div>
+
+<ul id="taskList"></ul>
+
+<div class="stats">
+    <span id="count"></span>
+    <button onclick="clearCompleted()">Clear Completed</button>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

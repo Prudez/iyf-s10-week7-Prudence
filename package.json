@@ -1,0 +1,25 @@
+{
+  "name": "iyf-s10-week7-prudence",
+  "version": "1.0.0",
+  "description": "",
+  "main": "clean code practices app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Prudez/iyf-s10-week7-Prudence.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Prudez/iyf-s10-week7-Prudence/issues"
+  },
+  "homepage": "https://github.com/Prudez/iyf-s10-week7-Prudence#readme",
+  "devDependencies": {
+    "eslint": "^10.2.1",
+    "prettier": "^3.8.3"
+  }
+}
